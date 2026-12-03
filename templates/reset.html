@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Set new password{% endblock %}
+{% block body %}<div class="card"><h1>Set a new password</h1><p class="sub">Account: <b>{{ username }}</b>. All devices will be signed out.</p>
+<form method="post" data-strength data-minlen="{{ min_length }}" data-common='{{ common_json|tojson }}'>
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="password">New password</label><input type="password" id="password" name="password" required autocomplete="new-password">
+{% include "_strength.html" %}
+<label for="confirm">Confirm new password</label><input type="password" id="confirm" name="confirm" required autocomplete="new-password">
+<label><input type="checkbox" id="show-pw"> Show passwords</label>
+<button class="btn" type="submit">Update password</button></form></div>{% endblock %}

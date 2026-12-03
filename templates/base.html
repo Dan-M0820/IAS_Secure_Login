@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Secure Login{% endblock %} - IAS 101</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav><span class="brand">🔐 IAS 101 Secure Login</span>
+{% if nav_user %}<div class="who"><span>Signed in as <b>{{ nav_user }}</b></span>
+<form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button class="btn small" type="submit">Sign out</button></form></div>{% endif %}</nav>
+<main class="{% block mainclass %}{% endblock %}">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='strength.js') }}"></script>
+</body></html>
