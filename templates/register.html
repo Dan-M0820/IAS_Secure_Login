@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block body %}<div class="card"><h1>Create account</h1><p class="sub">Your email is verified with a one-time code the first time you log in.</p>
+<form method="post" data-strength data-minlen="{{ min_length }}" data-common='{{ common_json|tojson }}'>
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="username">Username (3-20: letters, numbers, _)</label><input type="text" id="username" name="username" required maxlength="20" autocomplete="username">
+<label for="email">Email</label><input type="email" id="email" name="email" required autocomplete="email">
+<label for="password">Password</label><input type="password" id="password" name="password" required autocomplete="new-password">
+{% include "_strength.html" %}
+<label for="confirm">Confirm password</label><input type="password" id="confirm" name="confirm" required autocomplete="new-password">
+<label><input type="checkbox" id="show-pw"> Show passwords</label>
+<button class="btn" type="submit">Register</button></form>
+<div class="links"><a href="{{ url_for('login') }}">Back to log in</a></div></div>{% endblock %}

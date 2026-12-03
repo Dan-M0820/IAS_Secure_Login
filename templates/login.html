@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block body %}<div class="card"><h1>Log in</h1><p class="sub">Step 1 of 2: password. Then we email you a one-time code.</p>
+<form method="post" autocomplete="on"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="username">Username</label><input type="text" id="username" name="username" required autocomplete="username">
+<label for="password">Password</label><input type="password" id="password" name="password" required autocomplete="current-password">
+<button class="btn" type="submit">Continue</button></form>
+<div class="links"><a href="{{ url_for('register') }}">Create account</a><a href="{{ url_for('forgot') }}">Forgot password?</a></div></div>{% endblock %}

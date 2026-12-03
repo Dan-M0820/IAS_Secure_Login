@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Forgot password{% endblock %}
+{% block body %}<div class="card"><h1>Forgot password</h1><p class="sub">Enter your email and we'll send a one-time reset link.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="email">Email</label><input type="email" id="email" name="email" required>
+<button class="btn" type="submit">Send reset link</button></form>
+<div class="links"><a href="{{ url_for('login') }}">Back to log in</a></div></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block mainclass %}wide{% endblock %}
+{% block body %}
+<div class="card"><h1>Welcome, {{ me.username }} 👋</h1><p class="sub">You are signed in. Sessions auto-expire after 15 minutes of inactivity.</p>
+<div class="kv"><b>Username</b><span>{{ me.username }}</span><b>Email</b><span>{{ me.email }} {% if me.email_verified %}<span class="badge">verified</span>{% endif %}</span>
+<b>Member since</b><span>{{ me.created_at|ts }}</span><b>Last login</b><span>{{ me.last_login|ts }}</span></div>
+<form method="post" action="{{ url_for('change_password') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<button class="btn out" type="submit">Email me a password-change link</button></form></div>
+<div class="card"><h2>Your recent security activity</h2><table><tr><th>Time</th><th>Event</th><th>Detail</th></tr>
+{% for e in events %}<tr><td>{{ e.ts|ts }}</td><td>{{ e.event }}</td><td>{{ e.detail }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

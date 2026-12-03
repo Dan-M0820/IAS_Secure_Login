@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Verify code{% endblock %}
+{% block body %}<div class="card"><h1>Check your email</h1><p class="sub">Step 2 of 2: enter the 6-digit code we sent for <b>{{ username }}</b>. It expires in 5 minutes.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label for="code">One-time code</label><input class="otp" type="text" id="code" name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" autofocus>
+<button class="btn" type="submit">Verify and sign in</button></form>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="resend">
+<button class="btn link" type="submit">Resend code</button></form>
+<div class="links"><a href="{{ url_for('login') }}">Cancel</a></div></div>{% endblock %}
